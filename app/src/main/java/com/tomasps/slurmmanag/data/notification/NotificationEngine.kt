@@ -1,12 +1,18 @@
 package com.tomasps.slurmmanag.data.notification
 
+import android.Manifest
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import com.tomasps.slurmmanag.R
 import com.tomasps.slurmmanag.domain.model.AlertEvent
 import com.tomasps.slurmmanag.domain.model.AlertType
@@ -90,7 +96,7 @@ class NotificationEngine @Inject constructor(
             .addAction(0, "View Details", pi)
             .build()
 
-        runCatching { NotificationManagerCompat.from(context).notify(notifId, notif) }
+        post(notifId, notif)
     }
 
     fun notifyAlert(event: AlertEvent) {
@@ -156,7 +162,7 @@ class NotificationEngine @Inject constructor(
             builder.addAction(0, "View Job", it)
         }
 
-        runCatching { NotificationManagerCompat.from(context).notify(notifId, builder.build()) }
+        post(notifId, builder.build())
     }
 
     fun notifyClusterEvent(serverId: String, serverName: String, message: String) {
@@ -171,7 +177,7 @@ class NotificationEngine @Inject constructor(
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .build()
-        runCatching { NotificationManagerCompat.from(context).notify(notifId, notif) }
+        post(notifId, notif)
     }
 
     fun postLiveUpdateNotification(jobId: String, jobName: String, state: JobState) {
@@ -241,7 +247,17 @@ class NotificationEngine @Inject constructor(
             builder.setRequestPromotedOngoing(true)
         }
 
-        runCatching { NotificationManagerCompat.from(context).notify(notifId, builder.build()) }
+        post(notifId, builder.build())
+    }
+
+    /** Drops the notification when the user has not granted POST_NOTIFICATIONS (Android 13+). */
+    private fun post(id: Int, notification: Notification) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) return
+        runCatching { NotificationManagerCompat.from(context).notify(id, notification) }
+            .onFailure { Log.w("NotificationEngine", "Could not post notification $id", it) }
     }
 
     private fun mainActivityIntent(requestCode: Int, jobId: String, serverId: String?): PendingIntent {

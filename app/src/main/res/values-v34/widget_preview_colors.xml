@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_preview_system_on_surface_dark">@android:color/system_on_surface_dark</color>
+</resources>

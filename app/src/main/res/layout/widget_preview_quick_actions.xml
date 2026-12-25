@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:gravity="center"
     android:padding="16dp"
-    android:background="@android:color/system_accent2_100">
+    android:background="@color/widget_preview_system_accent2_100">
 
     <TextView
         android:layout_width="wrap_content"
@@ -14,7 +14,7 @@
         android:text="Slurm Manager"
         android:textSize="13sp"
         android:textStyle="bold"
-        android:textColor="@android:color/system_on_surface_dark"
+        android:textColor="@color/widget_preview_system_on_surface_dark"
         android:layout_marginBottom="14dp" />
 
     <LinearLayout
@@ -34,7 +34,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_job_running"
-                android:tint="@android:color/system_accent1_100" />
+                android:tint="@color/widget_preview_system_accent1_100" />
         </LinearLayout>
 
         <View
@@ -52,7 +52,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_notification"
-                android:tint="@android:color/system_accent2_100" />
+                android:tint="@color/widget_preview_system_accent2_100" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

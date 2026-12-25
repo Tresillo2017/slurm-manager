@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_preview_system_accent1_100">@android:color/system_accent1_100</color>
+    <color name="widget_preview_system_accent1_600">@android:color/system_accent1_600</color>
+    <color name="widget_preview_system_accent2_100">@android:color/system_accent2_100</color>
+    <color name="widget_preview_system_accent2_600">@android:color/system_accent2_600</color>
+</resources>

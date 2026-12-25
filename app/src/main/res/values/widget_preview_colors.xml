@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fixed fallbacks: the system colors only exist from API 31/34. -->
+<resources>
+    <color name="widget_preview_system_accent1_100">#FFD3E3FD</color>
+    <color name="widget_preview_system_accent1_600">#FF0B57D0</color>
+    <color name="widget_preview_system_accent2_100">#FFDAE2F9</color>
+    <color name="widget_preview_system_accent2_600">#FF535F70</color>
+    <color name="widget_preview_system_on_surface_dark">#FFE3E2E6</color>
+</resources>
