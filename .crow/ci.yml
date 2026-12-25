@@ -7,6 +7,9 @@ cache:
   - key: gradle-{{ arch }}-{{ checksum "gradle/libs.versions.toml" }}
     restore_keys: ["gradle-{{ arch }}-"]
     paths: [.cache/gradle/caches/modules-2, .cache/gradle/wrapper]
+  - key: gradle-build-{{ arch }}-${CI_COMMIT_SHA}
+    restore_keys: ["gradle-build-{{ arch }}-"]
+    paths: [.cache/gradle/caches/build-cache-1]
 
 steps:
   - name: build
@@ -14,4 +17,4 @@ steps:
     environment:
       GRADLE_USER_HOME: ${CI_WORKSPACE}/.cache/gradle
     commands:
-      - "./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs='-Xmx2g -XX:MaxMetaspaceSize=768m' -Pkotlin.compiler.execution.strategy=in-process assembleDebug testDebugUnitTest lintDebug"
+      - "./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs='-Xmx2g -XX:MaxMetaspaceSize=768m' -Pkotlin.compiler.execution.strategy=in-process --build-cache assembleDebug testDebugUnitTest lintDebug"
