@@ -77,20 +77,20 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            val dynamicColor by dataStore.data
-                .map { it[booleanPreferencesKey("dynamic_color")] != false }
-                .collectAsState(initial = true)
-            val darkThemeStr by dataStore.data
-                .map { it[androidx.datastore.preferences.core.stringPreferencesKey("dark_theme")] }
-                .collectAsState(initial = null)
+            val dynamicColor by remember {
+                dataStore.data.map { it[booleanPreferencesKey("dynamic_color")] != false }
+            }.collectAsState(initial = true)
+            val darkThemeStr by remember {
+                dataStore.data.map { it[androidx.datastore.preferences.core.stringPreferencesKey("dark_theme")] }
+            }.collectAsState(initial = null)
             val darkTheme = when (darkThemeStr) {
                 "LIGHT" -> false
                 "DARK" -> true
                 else -> isSystemInDarkTheme()
             }
-            val amoledBlack by dataStore.data
-                .map { it[booleanPreferencesKey("amoled_black")] == true }
-                .collectAsState(initial = false)
+            val amoledBlack by remember {
+                dataStore.data.map { it[booleanPreferencesKey("amoled_black")] == true }
+            }.collectAsState(initial = false)
 
             SlrumManagerTheme(darkTheme = darkTheme, dynamicColor = dynamicColor, amoledBlack = amoledBlack) {
                 val navController = rememberNavController()

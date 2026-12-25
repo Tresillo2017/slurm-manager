@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="@android:color/system_accent2_100">
+    android:background="@color/widget_preview_system_accent2_100">
 
     <TextView
         android:layout_width="wrap_content"
@@ -13,7 +13,7 @@
         android:text="Servers"
         android:textSize="14sp"
         android:textStyle="bold"
-        android:textColor="@android:color/system_on_surface_dark"
+        android:textColor="@color/widget_preview_system_on_surface_dark"
         android:layout_marginBottom="10dp" />
 
     <!-- Server row 1: online -->
@@ -43,7 +43,7 @@
                 android:text="gpu-cluster"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="@android:color/system_on_surface_dark" />
+                android:textColor="@color/widget_preview_system_on_surface_dark" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -92,7 +92,7 @@
                 android:text="cpu-cluster"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="@android:color/system_on_surface_dark" />
+                android:textColor="@color/widget_preview_system_on_surface_dark" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
